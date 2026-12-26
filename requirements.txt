@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic-settings
+openai
+python-multipart
+pytest
