@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 class TurnResult(BaseModel):
     student_distressed: bool = Field(..., description="Whether the student is distressed or not")
     manner: Literal["patient", "neutral", "rushed", "forceful"]
-    asked_concent: bool = Field(..., description="Whether the student was asked for consent or not")
+    asked_consent: bool = Field(..., description="Whether the student was asked for consent or not")
     offered_choice: bool = Field(..., description="Whether the student was offered a choice or not")
     facts_to_remeber: list[str] = Field(..., description="List of facts to remember from the conversation", default=list)
     margaret_reply: str
