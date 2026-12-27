@@ -6,7 +6,7 @@ class TurnResult(BaseModel):
     manner: Literal["patient", "neutral", "rushed", "forceful"]
     asked_consent: bool = Field(..., description="Whether the student was asked for consent or not")
     offered_choice: bool = Field(..., description="Whether the student was offered a choice or not")
-    facts_to_remeber: list[str] = Field(..., description="List of facts to remember from the conversation", default=list)
+    facts_to_remember: list[str] = Field(..., description="List of facts to remember from the conversation", default=list)
     margaret_reply: str
 
 class TextIn(BaseModel):
