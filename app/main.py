@@ -104,14 +104,14 @@ def audio_turn(
         notes.append("the student spoke very fast")
     if interrupted:
         notes.append("the student talked over you")
-    return handle_turn(chat_id, text, ", ".joint(notes) or "normal")
+    return handle_turn(chat_id, text, ", ".join(notes) or "normal")
 
-@app.post("sessions/{chat_id}/help")
+@app.post("/sessions/{chat_id}/help")
 def help_now(chat_id: int):
     with SessionLocal() as db:
         return stop_for_safety(db, active_chat(db, chat_id))
 
-@app.post("sessions/{chat_id}/end")
+@app.post("/sessions/{chat_id}/end")
 def end(chat_id: int):
     with SessionLocal() as db:
         chat = db.get(Chat, chat_id)

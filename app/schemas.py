@@ -13,7 +13,7 @@ class TextIn(BaseModel):
     text: str = Field(min_length=1, max_length=1000)
 
 class Section(BaseModel):
-    stregth: str
+    strength: str
     improvement: str
 
 class Feedback(BaseModel):

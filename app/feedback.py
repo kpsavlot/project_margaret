@@ -13,7 +13,7 @@ Reply with JSON only: {"communication": {"strength": "", "improvement": ""},
 "dignity": {"strength": "", "improvement": ""}}"""
 
 def make_feedback(turns):
-    transcript = "\n".join(f"{t.speaker}: t.text" for t in turns[-30:])
+    transcript = "\n".join(f"{t.speaker}: {t.text}" for t in turns[-30:])
     result = ask_json(
         [
             {"role": "system", "content":PROMPT},
