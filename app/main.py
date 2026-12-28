@@ -31,7 +31,7 @@ def active_chat(db: Session, chat_id: int):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This session has finished")
     return chat
 
-def stop_for_safety(db: Session, chat: Chat, text: str):
+def stop_for_safety(db: Session, chat: Chat, text: str=None):
     chat.status = "stopped"
     if text:
         db.add(Turn(chat_id=chat.id, speaker="student", text=text))
