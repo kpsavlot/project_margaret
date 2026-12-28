@@ -2,11 +2,11 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 class TurnResult(BaseModel):
-    student_distressed: bool = Field(..., description="Whether the student is distressed or not")
+    student_distressed: bool
     manner: Literal["patient", "neutral", "rushed", "forceful"]
-    asked_consent: bool = Field(..., description="Whether the student was asked for consent or not")
-    offered_choice: bool = Field(..., description="Whether the student was offered a choice or not")
-    facts_to_remember: list[str] = Field(..., description="List of facts to remember from the conversation", default=list)
+    asked_consent: bool
+    offered_choice: bool
+    facts_to_remember: list[str] = []
     margaret_reply: str
 
 class TextIn(BaseModel):
